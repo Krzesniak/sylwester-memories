@@ -1,0 +1,222 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  background-color: #140f0c;
+  color: #f5ecdc;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-bourbon {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Kontener 10 slajdów zoptymalizowany pod iOS Safari oraz przeglądarki Messenger/WhatsApp/IG */
+.slides-viewport {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scrollbar-width: none;
+}
+
+@media (min-width: 1024px) and (min-height: 780px) {
+  .slides-viewport {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+.slides-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pojedynczy slajd: nigdy nie ucina treści na mniejszych ekranach iPhone'ów */
+.slide-section {
+  min-height: 100svh;
+  min-height: 100dvh;
+  height: auto;
+  width: 100%;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(5.2rem + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(6.7rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Strefy bezpieczne iOS (Dynamic Island / Notch / Home Indicator) */
+.ios-top-bar {
+  padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+}
+
+.ios-progress-top {
+  top: env(safe-area-inset-top, 0px);
+}
+
+.ios-bottom-nav {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.ios-toast-pos {
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+.ios-sheet-padding {
+  padding-bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
+  animation: slideIn 220ms ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@media (max-width: 400px) {
+  .ios-top-bar .touch-nav-btn,
+  .ios-bottom-nav .touch-nav-btn {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-viewport {
+    scroll-behavior: auto;
+  }
+
+  .ios-sheet-padding,
+  .sparkle-slow,
+  .sparkle-delayed {
+    animation: none !important;
+  }
+}
+
+/* Karty w klimacie wypalanego dębu i etykiety bourbonu Jim Beam */
+.bourbon-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(35, 26, 20, 0.95) 0%, rgba(24, 18, 14, 0.98) 100%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(216, 137, 40, 0.35);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.58),
+    inset 0 0 0 4px rgba(20, 15, 12, 0.58),
+    inset 0 0 0 5px rgba(240, 179, 84, 0.14);
+}
+
+.bourbon-card-crimson {
+  position: relative;
+  background: linear-gradient(180deg, rgba(48, 23, 21, 0.95) 0%, rgba(28, 19, 15, 0.98) 100%);
+  border: 1px solid rgba(179, 38, 45, 0.56);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.56),
+    inset 0 0 0 4px rgba(20, 15, 12, 0.52),
+    inset 0 0 0 5px rgba(216, 137, 40, 0.16);
+}
+
+/* Pergaminowa etykieta Jim Beam */
+.parchment-label {
+  background: linear-gradient(180deg, #f5ecdc 0%, #eadac0 100%);
+  color: #1c1410;
+  border: 1px solid #c99c52;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.36),
+    inset 0 0 0 3px #f5ecdc,
+    inset 0 0 0 4px rgba(179, 38, 45, 0.42);
+}
+
+/* Lakowa czerwona pieczęć Jim Beam */
+.wax-seal {
+  background: linear-gradient(135deg, #c62c34 0%, #991d23 100%);
+  color: #f5ecdc;
+  border: 1px solid rgba(240, 179, 84, 0.5);
+  box-shadow: 0 6px 18px rgba(179, 38, 45, 0.36);
+}
+
+.oak-pill {
+  background: rgba(28, 20, 16, 0.93);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(216, 137, 40, 0.32);
+}
+
+.inner-oak-box {
+  background: rgba(20, 15, 12, 0.75);
+  border: 1px solid rgba(240, 179, 84, 0.18);
+}
+
+/* Przyciski pod iPhone'a: min 44x44px i font-size >= 16px (brak niechcianego auto-zoomu Safari) */
+.touch-btn {
+  min-height: 48px;
+  min-width: 44px;
+  font-size: 16px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-nav-btn {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 16px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-bourbon {
+  background: linear-gradient(135deg, #f6dda4 0%, #f0b354 52%, #d88928 100%);
+  color: #1c1410;
+  box-shadow: 0 8px 24px rgba(216, 137, 40, 0.25);
+}
+
+.btn-bourbon:active {
+  transform: scale(0.985);
+}
+
+.btn-outline-oak {
+  background: rgba(245, 236, 220, 0.05);
+  border: 1px solid rgba(240, 179, 84, 0.32);
+  color: #f5ecdc;
+}
+
+.btn-outline-oak:hover {
+  background: rgba(245, 236, 220, 0.1);
+}
+
+.btn-outline-oak:active {
+  transform: scale(0.985);
+}
+
+@keyframes sparkTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.sparkle-slow {
+  animation: sparkTwinkle 5.4s ease-in-out infinite;
+}
+
+.sparkle-delayed {
+  animation: sparkTwinkle 6.4s ease-in-out infinite 2.1s;
+}
